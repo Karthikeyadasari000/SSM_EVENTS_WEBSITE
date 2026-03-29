@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSM Events</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e9ff9a, #c4ecfa, #fbecc2, #eeeea6);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: white;
+}
+
+/* Animated Gradient */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+nav h2 {
+    color: gold;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+/* HERO */
+header {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+    url('images/wedding1.jpeg') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 55px;
+    text-shadow: 0 0 20px gold;
+}
+
+header p {
+    font-size: 20px;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.call {
+    background: linear-gradient(to right, gold, orange);
+    color: black;
+}
+
+.whatsapp {
+    background: linear-gradient(to right, #25D366, #128C7E);
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* SERVICES */
+.services {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7));
+    display: flex;
+   
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    margin: 15px;
+    padding: 20px;
+    width: 250px;
+    border-radius: 20px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* GALLERY */
+.gallery img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 15px;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    margin-top: 5%;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* FORM */
+form input, form select {
+    width: 80%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+form button {
+    background: gold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>SSM Events</h2>
+<div>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<header>
+<h1>SRI SAI MANIKANTA EVENTS</h1>
+<p>Turning Your Moments into Grand Celebrations</p>
+
+<button class="btn call" onclick="callNow()">Call Now</button>
+<button class="btn whatsapp" onclick="whatsappNow()">WhatsApp</button>
+</header>
+
+<section id="services">
+<h2>Our Services</h2>
+
+<div class="services">
+<div class="card">Wedding Decoration</div>
+<div class="card">Haldi & Mehendi</div>
+<div class="card">Reception Setup</div>
+<div class="card">Birthday Events</div>
+<div class="card">Lighting & Stage</div>
+</div>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2>Our Work Gallery</h2>
+
+<div class="gallery">
+<img src="images/wedding1.jpeg" onclick="openModal(0)">
+<img src="images/stage1.jpeg" onclick="openModal(1)">
+<img src="images/haldi1.jpeg" onclick="openModal(2)">
+<img src="images/lighting1.jpeg" onclick="openModal(3)">
+</div>
+
+<div id="modal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img class="modal-content" id="modalImg">
+<div class="prev" onclick="changeSlide(-1)">❮</div>
+<div class="next" onclick="changeSlide(1)">❯</div>
+</div>
+
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+<h2>Book Your Event</h2>
+
+<form onsubmit="sendBooking(event)">
+<input type="text" id="name" placeholder="Your Name" required><br>
+<select id="event">
+<option>Wedding</option>
+<option>Haldi</option>
+<option>Birthday</option>
+<option>Reception</option>
+</select><br>
+<input type="date" id="date" required><br>
+<input type="text" id="budget" placeholder="Your Budget"><br>
+<button type="submit">Submit</button>
+</form>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Bonu Sasi: +91 99638 99072</p>
+<p>Dokala Ashok: +91 6309646926</p>
+</section>
+
+<footer>
+<p>© 2026 SSM Events</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/919963899072">💬</a>
+
+<script>
+function callNow() {
+    window.location.href = "tel:+919963899072";
+}
+
+function whatsappNow() {
+    window.open("https://wa.me/919963899072");
+}
+
+function sendBooking(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let event = document.getElementById("event").value;
+    let date = document.getElementById("date").value;
+    let budget = document.getElementById("budget").value;
+
+    let message = `Booking Request:%0AName: ${name}%0AEvent: ${event}%0ADate: ${date}%0ABudget: ${budget}`;
+
+    window.open(`https://wa.me/919963899072?text=${message}`);
+}
+
+let images = [
+"images/wedding1.jpeg",
+"images/stage1.jpeg",
+"images/haldi1.jpeg",
+"images/lighting1.jpeg"
+];
+
+let currentIndex = 0;
+
+function openModal(index) {
+    currentIndex = index;
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("modalImg").src = images[index];
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function changeSlide(direction) {
+    currentIndex += direction;
+
+    if (currentIndex < 0) currentIndex = images.length - 1;
+    if (currentIndex >= images.length) currentIndex = 0;
+
+    document.getElementById("modalImg").src = images[currentIndex];
+}
+</script>
+
+</body>
+</html>
